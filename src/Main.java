@@ -9,15 +9,34 @@ public class Main {
 
         Scanner scanner = new Scanner(System.in);       //Scanner for User-Input
 
-        System.out.print("Principle: ");
-        int principle = scanner.nextInt();
+        int principle = 0;
 
-        System.out.print("Annual Interest Rate: ");
-        float annualInterestRate = scanner.nextFloat();
+        while(true){
+            System.out.print("Principle ($1K - $1M): ");
+            principle = scanner.nextInt();
+            if(principle >= 1000 && principle <= 1_000_000)     //If the correct amount is entered
+                break;
+            System.out.println("Enter a value between 1000 and 1000000.");
+        }
+
+        float annualInterestRate = 0.0F;
+        while (true){
+            System.out.print("Annual Interest Rate: ");
+            annualInterestRate = scanner.nextFloat();
+            if(annualInterestRate > 0 && annualInterestRate <= 30)
+                break;
+            System.out.println("Enter a value greater than 0 and less than or equals to 30");
+        }
         float monthlyInterest = annualInterestRate / MONTHS_IN_YEAR / PERCENT;     // Dividing by 100 to convert the percentage into the actual rate
 
-        System.out.print("Period(Years): ");
-        byte years = scanner.nextByte();
+        byte years = 0;
+        while(true){
+            System.out.print("Period(Years): ");
+            years = scanner.nextByte();
+            if(years > 0 && years <= 30)
+            break;
+            System.out.println("Enter a value between 1 and 30");
+        }
         int numberOfPayments = years * MONTHS_IN_YEAR;      //The total/overall number of payments to be done
 
         double Mortgage = (principle *
