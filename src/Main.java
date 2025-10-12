@@ -34,7 +34,7 @@ public class Main {
             System.out.print("Period(Years): ");
             years = scanner.nextByte();
             if(years > 0 && years <= 30)
-            break;
+                break;
             System.out.println("Enter a value between 1 and 30");
         }
         int numberOfPayments = years * MONTHS_IN_YEAR;      //The total/overall number of payments to be done
